@@ -1,5 +1,9 @@
 # Comptage Coinche
 
+**[Ouvrir la feuille de marque](https://dylan-sam.github.io/comptage-coinche/)**
+
+Pour jouer à quatre dans le navigateur, [ouvrir la Coinche en ligne](https://dylan-sam.github.io/coinche/).
+
 Feuille de marque pour les parties physiques de **Coinche suisse basée sur le jass**. Le barème suit les [règles du tournoi de coinche.ch](https://coinche.ch/regles_coinche.pdf).
 
 Saisissez les équipes et les deux premiers joueurs dans l’ordre de jeu. Après une donne, choisissez l’équipe déclarante et le contrat, puis saisissez les points **non arrondis** d’une équipe. Les boutons **Match**, **Générale** et **Échec** sont des résultats de la donne. Pour une générale annoncée, le joueur qui l’a déclarée doit avoir remporté personnellement les neuf plis. **Quatre passes** inscrit une donne nulle et fait tourner l’entame.
