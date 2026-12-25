@@ -1,24 +1,28 @@
 extends LineEdit
 
+const SaisieWeb = preload("res://SaisieWeb.gd")
+var saisie_web = SaisieWeb.new()
 
-# Declare member variables here. Examples:
-# var a = 2
-# var b = "text"
-
-
-# Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	call_deferred("_enregistrer_saisie_web")
 
+func _enregistrer_saisie_web():
+	if not is_inside_tree():
+		return
+	# Info.gd restitue les valeurs après l'initialisation des champs enfants.
+	var etiquette = get_parent()
+	var libelle = etiquette.text
+	if str(etiquette.name).begins_with("Joueur"):
+		libelle += " · Équipe " + str(etiquette.name).right(str(etiquette.name).length() - 1)
+	saisie_web.enregistrer(self, libelle, false, max_length, text, self, "_valider_saisie_web")
 
-# This function checks if the mouse is in the object
-func _is_cursor_in(pos:Vector2):
-	var rect=get_global_rect()
-	return (pos.x>=rect.position.x and pos.y>=rect.position.y and pos.x<rect.end.x and pos.y<rect.end.y)
+func _valider_saisie_web(arguments):
+	text = str(arguments[0])
 
-# When a click is detected and it is outside the object, we release focus
+func _exit_tree():
+	saisie_web.retirer()
+
 func _input(event):
-	if (event is InputEventMouseButton or event is InputEventScreenTouch):
-		if event.pressed:
-			if not _is_cursor_in(event.position):
-				self.release_focus()
+	if (event is InputEventMouseButton or event is InputEventScreenTouch) and event.pressed:
+		if not get_global_rect().has_point(event.position):
+			release_focus()

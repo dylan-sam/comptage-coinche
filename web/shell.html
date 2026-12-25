@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
+  <meta name="theme-color" content="#fff2df">
+  <title>Comptage Coinche</title>
+  $GODOT_HEAD_INCLUDE
+  <style>
+    :root {
+      color: #201c18;
+      background: #fff2df;
+      color-scheme: light;
+      font: 16px system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+    #stage { position: fixed; inset: 0 auto auto 0; overflow: hidden; }
+    #canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+    #status { position: fixed; inset: auto 1rem 2rem; margin: 0; text-align: center; }
+    #field-layer { position: absolute; inset: 0; pointer-events: none; }
+    #field-layer :is(button, select) {
+      position: absolute;
+      pointer-events: auto;
+      touch-action: manipulation;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #field-layer select { opacity: 0; font-size: 16px; }
+    #field-layer button:focus-visible { outline: 3px solid #24695d; border-radius: .35rem; }
+    #editor {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
+      background: rgb(32 28 24 / 28%);
+    }
+    #editor form {
+      width: min(100%, 28rem);
+      margin-inline: auto;
+      padding: .8rem;
+      border: 2px solid #201c18;
+      border-radius: .8rem;
+      background: #fffdf8;
+      box-shadow: 3px 3px #201c18;
+    }
+    #editor label { display: block; margin-bottom: .4rem; font-weight: 700; }
+    #editor input {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      border: 2px solid #201c18;
+      border-radius: .45rem;
+      padding: .4rem .55rem;
+      background: #fff;
+      color: #201c18;
+      font: inherit;
+      /* iOS zooms automatically when a smaller input receives focus. */
+      font-size: max(16px, 1em);
+    }
+    #editor :focus-visible { outline: 2px solid #24695d; outline-offset: 2px; }
+    #entry-error { margin: .4rem 0 0; color: #8d2923; }
+    .actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
+    .actions button {
+      min-height: 44px;
+      padding: .35rem .7rem;
+      border: 2px solid #201c18;
+      border-radius: .5rem;
+      background: #fffdf8;
+      color: #201c18;
+      font: inherit;
+      font-weight: 650;
+    }
+    .actions button[type="submit"] { background: #67c8b4; }
+  </style>
+</head>
+<body>
+  <main id="stage">
+    <canvas id="canvas" aria-label="Feuille de marque de la Coinche">Ce navigateur ne prend pas en charge le canevas HTML.</canvas>
+    <div id="field-layer"></div>
+  </main>
+  <p id="status" role="status">Chargement de la feuille de marque…</p>
+  <div id="editor" role="dialog" aria-modal="true" aria-labelledby="entry-label" hidden>
+    <form id="entry-form" novalidate>
+      <label id="entry-label" for="entry-value"></label>
+      <input id="entry-value" type="text" autocomplete="off" enterkeyhint="done" aria-describedby="entry-error">
+      <p id="entry-error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="entry-cancel" type="button">Annuler</button>
+        <button type="submit">Valider</button>
+      </div>
+    </form>
+  </div>
+  <script src="$GODOT_URL"></script>
+  <script>
+    (() => {
+      const stage = document.getElementById('stage');
+      const canvas = document.getElementById('canvas');
+      const layer = document.getElementById('field-layer');
+      const editor = document.getElementById('editor');
+      const form = document.getElementById('entry-form');
+      const input = document.getElementById('entry-value');
+      const error = document.getElementById('entry-error');
+      const status = document.getElementById('status');
+      const touch = window.matchMedia('(pointer: coarse)').matches;
+      const fields = new Map();
+      // The Godot project's 2D stretch mode keeps this design rectangle
+      // centered in the canvas, including the unused space on wide screens.
+      const design = { width: 720, height: 1450 };
+      let active;
+      let resizeAfterClose;
+
+      function place(field) {
+        const { clientWidth: width, clientHeight: height } = stage;
+        const scale = Math.min(width / design.width, height / design.height);
+        Object.assign(field.control.style, {
+          left: ((width - design.width * scale) / 2 + field.x * scale) + 'px',
+          top: ((height - design.height * scale) / 2 + field.y * scale) + 'px',
+          width: field.width * scale + 'px',
+          height: field.height * scale + 'px',
+        });
+      }
+
+      function fitSheet() {
+        // Some browsers resize the window when the keyboard appears. Keep the
+        // Godot drawing surface fixed during that resize and its closing animation.
+        if (active || resizeAfterClose) return;
+        const { innerWidth: width, innerHeight: height, devicePixelRatio = 1 } = window;
+        stage.style.width = width + 'px';
+        stage.style.height = height + 'px';
+        const pixelWidth = Math.round(width * devicePixelRatio);
+        const pixelHeight = Math.round(height * devicePixelRatio);
+        if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+        if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+        fields.forEach(place);
+      }
+
+      function fitEditor() {
+        const view = window.visualViewport;
+        if (!active || !view) return;
+        Object.assign(editor.style, {
+          left: view.offsetLeft + 'px',
+          top: view.offsetTop + 'px',
+          width: view.width + 'px',
+          height: view.height + 'px',
+        });
+      }
+
+      function clearError() {
+        error.hidden = true;
+        input.removeAttribute('aria-invalid');
+      }
+
+      function openEditor(field) {
+        active = field;
+        document.getElementById('entry-label').textContent = field.label;
+        input.inputMode = field.numeric ? 'numeric' : 'text';
+        input.maxLength = field.numeric ? String(field.limit).length : field.limit;
+        input.autocapitalize = field.numeric ? 'off' : 'words';
+        input.spellcheck = false;
+        input.value = field.value;
+        clearError();
+        editor.hidden = false;
+        stage.inert = true;
+        fitEditor();
+        // Focus inside the original browser click. Mobile Safari may refuse
+        // to raise the keyboard if focus is deferred through the engine loop.
+        input.focus({ preventScroll: true });
+        if (field.numeric) input.select();
+      }
+
+      function closeEditor() {
+        const field = active;
+        clearTimeout(resizeAfterClose);
+        resizeAfterClose = setTimeout(() => {
+          resizeAfterClose = undefined;
+          fitSheet();
+        }, 300);
+        active = undefined;
+        input.blur();
+        editor.hidden = true;
+        stage.inert = false;
+        if (field?.control.isConnected) field.control.focus({ preventScroll: true });
+      }
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!active) return;
+        const value = active.numeric ? input.value.trim() : input.value;
+        if (active.numeric && (!/^\d+$/.test(value) || Number(value) > active.limit)) {
+          error.textContent = 'Saisissez un nombre entier de 0 à ' + active.limit + '.';
+          error.hidden = false;
+          input.setAttribute('aria-invalid', 'true');
+          input.focus({ preventScroll: true });
+          return;
+        }
+        const { commit } = active;
+        active.value = value;
+        closeEditor();
+        commit(value);
+      });
+      input.addEventListener('input', clearError);
+      document.getElementById('entry-cancel').addEventListener('click', closeEditor);
+      form.addEventListener('keydown', event => {
+        event.stopPropagation();
+        if (event.key === 'Escape') closeEditor();
+      });
+
+      window.CoincheInput = {
+        enabled: touch,
+        add(id, x, y, width, height, label, numeric, limit, value, commit) {
+          this.remove(id);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'score-input-target';
+          button.setAttribute('aria-label', label);
+          const field = { control: button, x, y, width, height, label, numeric, limit, value, commit };
+          button.addEventListener('click', () => openEditor(field));
+          fields.set(id, field);
+          layer.append(button);
+          place(field);
+        },
+        addMenu(id, x, y, width, height, label, options, commit) {
+          this.remove(id);
+          const select = document.createElement('select');
+          select.className = 'score-menu-target';
+          select.setAttribute('aria-label', label);
+          const placeholder = new Option(label, '', true, true);
+          placeholder.disabled = true;
+          select.add(placeholder);
+          for (const [value, text] of JSON.parse(options)) select.add(new Option(text, value));
+          select.addEventListener('change', () => commit(Number(select.value)));
+          const field = { control: select, x, y, width, height };
+          fields.set(id, field);
+          layer.append(select);
+          place(field);
+        },
+        remove(id) {
+          const field = fields.get(id);
+          if (!field) return;
+          field.control.remove();
+          fields.delete(id);
+          if (active === field) closeEditor();
+        },
+      };
+
+      window.addEventListener('resize', fitSheet);
+      window.visualViewport?.addEventListener('resize', fitEditor);
+      window.visualViewport?.addEventListener('scroll', fitEditor);
+      fitSheet();
+
+      const engine = new Engine($GODOT_CONFIG);
+      engine.startGame({ canvas }).then(() => {
+        status.hidden = true;
+      }).catch(error => {
+        console.error(error);
+        status.textContent = 'Impossible d’ouvrir la feuille de marque. Rechargez la page pour réessayer.';
+      });
+    })();
+  </script>
+</body>
+</html>

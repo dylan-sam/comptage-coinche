@@ -1,4 +1,4 @@
-extends MenuButton
+extends "res://MenuSaisieWeb.gd"
 
 
 var popup
@@ -18,6 +18,7 @@ func _ready():
 	popup.add_item("Trèfle")
 	# On connecte une fonction qui est émise lorsqu'on clique sur un des items du menu
 	popup.connect("id_pressed", self, "_on_item_pressed")
+	lier_menu_mobile()
 
 
 func _on_item_pressed(ID):

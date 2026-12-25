@@ -1,6 +1,7 @@
 extends Node2D
 
 const Regles = preload("res://ReglesCoinche.gd")
+const SaisieWeb = preload("res://SaisieWeb.gd")
 const EQUIPES = ["EquipeA", "EquipeB"]
 const ATOUTS = {"Trèfle": "♣", "Cœur": "♥", "Pique": "♠", "Carreau": "♦"}
 
@@ -17,6 +18,8 @@ var contrat = {}
 var gagnante = -1
 var bouton_rejouer: Button
 var resultat: Label
+var saisie_mobile_a = SaisieWeb.new()
+var saisie_mobile_b = SaisieWeb.new()
 
 func _ready():
 	Globals.connect("contratSaisi", self, "_on_contratSaisi")
@@ -174,6 +177,7 @@ func actualiser_commandes():
 	$NouveauContrat.visible = not saisie and gagnante == -1
 	$SaisirScoreA.visible = saisie and contrat.valeur < Regles.MATCH
 	$SaisirScoreB.visible = $SaisirScoreA.visible
+	call_deferred("_lier_saisie_mobile")
 	$Match.visible = saisie and contrat.valeur != Regles.GENERALE
 	$Generale.visible = saisie
 	$Echec.visible = saisie
@@ -183,6 +187,28 @@ func actualiser_commandes():
 	resultat.visible = gagnante != -1
 	if gagnante != -1:
 		resultat.text = "Victoire : " + nom_equipe(gagnante)
+
+func _lier_saisie_mobile():
+	if not is_inside_tree():
+		return
+	saisie_mobile_a.retirer()
+	saisie_mobile_b.retirer()
+	if $SaisirScoreA.visible:
+		# Le clic natif sur A+ ou B+ ouvre et valide la saisie en une fois.
+		saisie_mobile_a.enregistrer($SaisirScoreA, "Points · " + nom_equipe(0), true,
+			Regles.TOTAL_PLIS, "", self, "_score_a_mobile")
+		saisie_mobile_b.enregistrer($SaisirScoreB, "Points · " + nom_equipe(1), true,
+			Regles.TOTAL_PLIS, "", self, "_score_b_mobile")
+
+func _score_a_mobile(arguments):
+	Globals.emit_signal("scoreSaisi", EQUIPES[0], int(arguments[0]))
+
+func _score_b_mobile(arguments):
+	Globals.emit_signal("scoreSaisi", EQUIPES[1], int(arguments[0]))
+
+func _exit_tree():
+	saisie_mobile_a.retirer()
+	saisie_mobile_b.retirer()
 
 func nom_equipe(index):
 	var nom = Globals.Equipes[EQUIPES[index]]["Nom"].strip_edges()
