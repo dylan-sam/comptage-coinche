@@ -1,14 +1,16 @@
 # Comptage Coinche
 
+Ce projet est une application permettant de compter les points lots de parties de Jass Coinché (jeu joué dans la section de mathématiques à l'EPFL). Elle a été codée sur Godot pendant le Covid et l'IA m'a aidé à la porter sur Github Pages.
+
 **[Ouvrir la feuille de marque](https://dylan-sam.github.io/comptage-coinche/)**
 
 Pour jouer à quatre dans le navigateur, [ouvrir la Coinche en ligne](https://dylan-sam.github.io/coinche/).
 
-Feuille de marque pour les parties physiques de **Coinche suisse basée sur le jass**. Le barème suit les [règles du tournoi](https://coinche.ch/regles_coinche.pdf) publiées sur [coinche.ch](https://coinche.ch/).
+Le barème suit les [règles du tournoi](https://coinche.ch/regles_coinche.pdf) publiées sur [coinche.ch](https://coinche.ch/).
 
-Saisissez les équipes et les deux premiers joueurs dans l’ordre de jeu. Après une donne, choisissez l’équipe déclarante et le contrat, puis saisissez les points **non arrondis** d’une équipe. Les boutons **Match**, **Générale** et **Échec** sont des résultats de la donne. Pour une générale annoncée, le joueur qui l’a déclarée doit avoir remporté personnellement les neuf plis. **Quatre passes** inscrit une donne nulle et fait tourner l’entame.
+Saisissez les équipes et les deux premiers joueurs dans l’ordre de jeu. Après une donne, choisissez l’équipe déclarante et le contrat, puis saisissez les points **non arrondis** d’une équipe. Les boutons **Match**, **Générale** et **Échec** sont des résultats de la donne. **Quatre passes** inscrit une donne nulle et fait tourner l’entame.
 
-Annuler et rétablir permettent de corriger une saisie ou un résultat. La feuille est conservée dans la session en cours.
+Les flèches gauche/droite permettent d''Annuler'/'Rétablir' pour corriger une saisie ou un résultat. 
 
 ## Aperçu
 
