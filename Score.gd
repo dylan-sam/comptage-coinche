@@ -30,6 +30,11 @@ func _ready():
 	Globals.Equipes["EquipeA"]["Score"] = 0
 	Globals.Equipes["EquipeB"]["Score"] = 0
 	installer_annonce()
+	# La couleur aide à repérer le bouton de la défense ou de l'équipe
+	# déclarante. Les lettres A et B identifient aussi les deux boutons.
+	var style_b = $SaisirScoreB.get_stylebox("normal").duplicate()
+	style_b.bg_color = Color("#f7b4c1")
+	$SaisirScoreB.add_stylebox_override("normal", style_b)
 	actualiser_commandes()
 
 func _on_contratSaisi():

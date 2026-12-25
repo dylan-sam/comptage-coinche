@@ -21,12 +21,12 @@ jobs:
       GODOT_VERSION: 3.6.2
     steps:
       - uses: actions/checkout@v4
-      - name: Install the pinned Godot headless editor and web templates
+      - name: Install the pinned Godot editor and web templates
         shell: bash
         run: |
           set -euo pipefail
           base="https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION-stable"
-          engine="Godot_v$GODOT_VERSION-stable_linux_headless.64"
+          engine="Godot_v$GODOT_VERSION-stable_x11.64"
           templates="$HOME/.local/share/godot/templates/$GODOT_VERSION.stable"
           mkdir -p "$templates"
           curl --fail --location --retry 3 "$base/$engine.zip" --output "$RUNNER_TEMP/godot.zip"
@@ -36,19 +36,28 @@ jobs:
           curl --fail --location --retry 3 \
             "$base/Godot_v$GODOT_VERSION-stable_export_templates.tpz" --output "$RUNNER_TEMP/templates.tpz"
           unzip -jq "$RUNNER_TEMP/templates.tpz" 'templates/webassembly_*.zip' -d "$templates"
-      - name: Import the project and test scoring
+      - name: Prepare the browser build
         run: |
-          "$RUNNER_TEMP/godot" --path . --editor --quit
-          "$RUNNER_TEMP/godot" --path . --script res://tests/verifier_score.gd
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y xvfb xauth
+          fi
+          # The Android preset can start ADB when opening the editor on a runner.
+          # Only the Web preset is needed in this disposable checkout.
+          sed -n '/^\[preset\.1\]/,$p' export_presets.cfg | sed 's/^\[preset\.1/\[preset.0/' > "$RUNNER_TEMP/web-presets.cfg"
+          test -s "$RUNNER_TEMP/web-presets.cfg"
+          cp "$RUNNER_TEMP/web-presets.cfg" export_presets.cfg
       - name: Export the non-threaded web build
         run: |
           mkdir -p build/web
-          "$RUNNER_TEMP/godot" --path . --export Web build/web/index.html
+          timeout 90s env -u ANDROID_HOME -u ANDROID_SDK_ROOT xvfb-run -a "$RUNNER_TEMP/godot" --path . --export Web build/web/index.html
           test -s build/web/index.html
           test -s build/web/index.wasm
           test -s build/web/index.pck
           cp licenses/*.txt build/web/
           cp Police/NotoSans-LICENSE.txt build/web/noto-sans-license.txt
+      - name: Test score calculation and undo history
+        run: timeout 45s xvfb-run -a "$RUNNER_TEMP/godot" --path . --script res://tests/verifier_score.gd
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

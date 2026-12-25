@@ -11,8 +11,8 @@ var px = {"0":"45","1":"45","2":"45","3":"45","4":"45","5":"45","6":"45","7":"40
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	# Noms par défaut
-	LabelA.text = "Equipe A"
-	LabelB.text = "Equipe B"
+	LabelA.text = "Équipe A"
+	LabelB.text = "Équipe B"
 	# Noms inscrits par l'utilisateur
 	var nomA = Globals.Equipes["EquipeA"]["Nom"]
 	var nomB = Globals.Equipes["EquipeB"]["Nom"]

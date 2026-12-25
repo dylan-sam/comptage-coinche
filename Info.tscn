@@ -7,7 +7,7 @@
 [ext_resource path="res://Police/NotoSans_60px.tres" type="DynamicFont" id=5]
 
 [sub_resource type="StyleBoxFlat" id=1]
-bg_color = Color( 0.243137, 0.243137, 0.243137, 1 )
+bg_color = Color( 1, 0.995, 0.98, 1 )
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource( 4 )
@@ -25,7 +25,7 @@ margin_top = 20.0
 margin_right = 277.0
 margin_bottom = 80.0
 custom_fonts/font = ExtResource( 1 )
-text = "Equipe A"
+text = "Équipe A"
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -94,7 +94,7 @@ margin_top = 500.0
 margin_right = 277.0
 margin_bottom = 560.0
 custom_fonts/font = ExtResource( 1 )
-text = "Equipe B"
+text = "Équipe B"
 __meta__ = {
 "_edit_use_anchors_": false
 }

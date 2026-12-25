@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=2]
+[gd_scene load_steps=15 format=2]
 
 [ext_resource path="res://Police/NotoSans_40px.tres" type="DynamicFont" id=1]
 [ext_resource path="res://Police/NotoSans_45px.tres" type="DynamicFont" id=2]
@@ -13,6 +13,8 @@
 [ext_resource path="res://Police/NotoSans_60px.tres" type="DynamicFont" id=12]
 [ext_resource path="res://SaisirScoreB.gd" type="Script" id=13]
 [ext_resource path="res://UndoButton/redo.png" type="Texture" id=15]
+
+[ext_resource path="res://Police/NotoSans_35px.tres" type="DynamicFont" id=16]
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource( 7 )
@@ -292,7 +294,7 @@ margin_top = 1200.0
 margin_right = 620.0
 margin_bottom = 1279.0
 custom_fonts/font = ExtResource( 12 )
-text = "Nouveau Contrat"
+text = "Nouveau contrat"
 script = ExtResource( 5 )
 __meta__ = {
 "_edit_use_anchors_": false
@@ -329,7 +331,7 @@ margin_top = 1050.0
 margin_right = 328.0
 margin_bottom = 1129.0
 custom_fonts/font = ExtResource( 12 )
-text = "Echec"
+text = "Échec"
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -340,8 +342,8 @@ margin_left = 382.0
 margin_top = 1050.0
 margin_right = 461.0
 margin_bottom = 1129.0
-custom_fonts/font = ExtResource( 12 )
-text = "+"
+custom_fonts/font = ExtResource( 16 )
+text = "A +"
 script = ExtResource( 11 )
 __meta__ = {
 "_edit_use_anchors_": false
@@ -353,8 +355,8 @@ margin_left = 581.0
 margin_top = 1050.0
 margin_right = 660.0
 margin_bottom = 1129.0
-custom_fonts/font = ExtResource( 12 )
-text = "+"
+custom_fonts/font = ExtResource( 16 )
+text = "B +"
 script = ExtResource( 13 )
 __meta__ = {
 "_edit_use_anchors_": false

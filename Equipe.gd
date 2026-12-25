@@ -7,7 +7,7 @@ var value
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	self.text = "Equipe"
+	self.text = "Équipe"
 	# On reset la variable globale liée à la couleur du contrat
 	Globals.equipeContrat = ""
 	# On prend le PopupMenu associé à notre bouton
