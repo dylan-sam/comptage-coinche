@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://LiensCoinche.gd" type="Script" id=1]
+
+[node name="LiensCoinche" type="HBoxContainer"]
+rect_min_size = Vector2( 0, 58 )
+size_flags_horizontal = 3
+custom_constants/separation = 18
+script = ExtResource( 1 )
+
+[node name="Site" type="LinkButton" parent="."]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_default_cursor_shape = 2
+text = "coinche.ch ↗"
+
+[node name="Regles" type="LinkButton" parent="."]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_default_cursor_shape = 2
+text = "Règles du jeu ↗"
+
+[connection signal="pressed" from="Site" to="." method="_on_Site_pressed"]
+[connection signal="pressed" from="Regles" to="." method="_on_Regles_pressed"]

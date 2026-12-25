@@ -4,11 +4,11 @@
 
 Pour jouer à quatre dans le navigateur, [ouvrir la Coinche en ligne](https://dylan-sam.github.io/coinche/).
 
-Feuille de marque pour les parties physiques de **Coinche suisse basée sur le jass**. Le barème suit les [règles du tournoi de coinche.ch](https://coinche.ch/regles_coinche.pdf).
+Feuille de marque pour les parties physiques de **Coinche suisse basée sur le jass**. Le barème suit les [règles du tournoi](https://coinche.ch/regles_coinche.pdf) publiées sur [coinche.ch](https://coinche.ch/).
 
 Saisissez les équipes et les deux premiers joueurs dans l’ordre de jeu. Après une donne, choisissez l’équipe déclarante et le contrat, puis saisissez les points **non arrondis** d’une équipe. Les boutons **Match**, **Générale** et **Échec** sont des résultats de la donne. Pour une générale annoncée, le joueur qui l’a déclarée doit avoir remporté personnellement les neuf plis. **Quatre passes** inscrit une donne nulle et fait tourner l’entame.
 
-**Nous avons gagné…** permet de compter les plis terminés en cours de donne. Une annonce prématurée fait perdre la partie. Annuler et rétablir permettent de corriger une saisie ou un résultat. La feuille est conservée dans la session en cours.
+Annuler et rétablir permettent de corriger une saisie ou un résultat. La feuille est conservée dans la session en cours.
 
 ## Développement et publication
 

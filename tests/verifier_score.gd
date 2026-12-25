@@ -22,7 +22,6 @@ func executer():
 	contrat.multiplicateur = 4
 	verifier(Regles.donne(contrat, 80, "points"), [480, 0], "Surcoinche réussie")
 	verifier(Regles.donne(contrat, 0, "échec"), [0, 480], "Surcoinche chutée")
-	verifier(Regles.annonce(contrat, 55, 31), [0, 0], "Résultat coinché encore indéterminé")
 	verifier(Regles.equipe_gagnante([2001, 2000], 1), 1, "Égalité de seuil")
 	verifier(Regles.equipe_gagnante([1990, 2000], 0), 1, "Victoire à 2000")
 	verifier(Regles.equipe_gagnante([1990, 1990], 0), -1, "Partie en cours")
@@ -58,6 +57,28 @@ func executer():
 	verifier(score.totaux, [170, 70], "Rétablissement du résultat")
 	verifier(globals.entame, ["EquipeA", "Joueur2"], "Entame après trois rétablissements")
 	verifier(score.lignes.size(), 2, "Lignes restaurées")
+	var formulaire = load("res://Contrat.tscn").instance()
+	get_root().add_child(formulaire)
+	var formulaire_entame = load("res://Entame.tscn").instance()
+	get_root().add_child(formulaire_entame)
+	var menus = [
+		formulaire.get_node("FondMontant/Montant"),
+		formulaire.get_node("FondCouleur/Couleur"),
+		formulaire.get_node("FondEquipe/Equipe"),
+		formulaire_entame.get_node("FondEntame/Entame"),
+		formulaire_entame.get_node("Fond2emeJoueur/2emeJoueur"),
+	]
+	for menu in menus:
+		verifier(menu.flat, false, "Bordure normale du menu : " + menu.name)
+		verifier(menu.get_stylebox("normal").border_width_left > 0, true, "Contour visible : " + menu.name)
+		for etat in ["font_color", "font_color_focus", "font_color_hover", "font_color_hover_pressed", "font_color_pressed", "font_color_disabled"]:
+			verifier(menu.get_color(etat).v < 0.5, true, "Texte sombre : %s, %s" % [menu.name, etat])
+		verifier(menu.get_popup().get_color("font_color_hover").v < 0.5, true, "Texte surligné du menu déroulant")
+	var passes = formulaire.get_node("3xPasse")
+	verifier(passes.rect_size.x >= passes.get_minimum_size().x, true, "Libellé Quatre passes visible")
+	verifier(passes.rect_position.x + passes.rect_size.x <= 720, true, "Case de quatre passes dans l'écran")
+	verifier(score.has_node("LiensCoinche/Site"), true, "Lien vers coinche.ch")
+	verifier(score.has_node("LiensCoinche/Regles"), true, "Lien vers le règlement")
 	if erreurs == 0:
 		print("Tests du barème et de l'historique réussis.")
 	quit(1 if erreurs else 0)

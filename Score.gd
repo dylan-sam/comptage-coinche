@@ -15,13 +15,7 @@ var lignes = []
 var totaux = [0, 0]
 var contrat = {}
 var gagnante = -1
-var dialogue_annonce: ConfirmationDialog
-var equipe_annonce: OptionButton
-var points_annonce = []
-var message_annonce: Label
-var bouton_annonce: Button
 var bouton_rejouer: Button
-var defense_a_un_pli: CheckBox
 var resultat: Label
 
 func _ready():
@@ -29,7 +23,7 @@ func _ready():
 	Globals.connect("scoreSaisi", self, "_on_scoreSaisi")
 	Globals.Equipes["EquipeA"]["Score"] = 0
 	Globals.Equipes["EquipeB"]["Score"] = 0
-	installer_annonce()
+	installer_fin_partie()
 	# La couleur aide à repérer le bouton de la défense ou de l'équipe
 	# déclarante. Les lettres A et B identifient aussi les deux boutons.
 	var style_b = $SaisirScoreB.get_stylebox("normal").duplicate()
@@ -183,7 +177,6 @@ func actualiser_commandes():
 	$Match.visible = saisie and contrat.valeur != Regles.GENERALE
 	$Generale.visible = saisie
 	$Echec.visible = saisie
-	bouton_annonce.visible = saisie
 	bouton_rejouer.visible = gagnante != -1
 	$Annuler.visible = not historique.empty()
 	$Retablir.visible = not operations_annulees.empty()
@@ -195,19 +188,12 @@ func nom_equipe(index):
 	var nom = Globals.Equipes[EQUIPES[index]]["Nom"].strip_edges()
 	return nom if not nom.empty() else ("Équipe A" if index == 0 else "Équipe B")
 
-func installer_annonce():
-	bouton_annonce = Button.new()
-	bouton_annonce.text = "Nous avons gagné…"
-	bouton_annonce.rect_position = Vector2(180, 1310)
-	bouton_annonce.rect_min_size = Vector2(360, 85)
-	bouton_annonce.add_font_override("font", preload("res://Police/NotoSans_35px.tres"))
-	bouton_annonce.connect("pressed", self, "ouvrir_annonce")
-	add_child(bouton_annonce)
+func installer_fin_partie():
 	bouton_rejouer = Button.new()
 	bouton_rejouer.text = "Nouvelle partie"
-	bouton_rejouer.rect_position = bouton_annonce.rect_position
-	bouton_rejouer.rect_min_size = bouton_annonce.rect_min_size
-	bouton_rejouer.add_font_override("font", bouton_annonce.get_font("font"))
+	bouton_rejouer.rect_position = Vector2(180, 1310)
+	bouton_rejouer.rect_min_size = Vector2(360, 85)
+	bouton_rejouer.add_font_override("font", preload("res://Police/NotoSans_35px.tres"))
 	bouton_rejouer.connect("pressed", self, "recommencer")
 	add_child(bouton_rejouer)
 	resultat = Label.new()
@@ -217,70 +203,6 @@ func installer_annonce():
 	resultat.clip_text = true
 	resultat.add_font_override("font", preload("res://Police/NotoSans_45px.tres"))
 	add_child(resultat)
-	dialogue_annonce = ConfirmationDialog.new()
-	dialogue_annonce.window_title = "Annonce de victoire"
-	var theme_annonce = Theme.new()
-	theme_annonce.default_font = preload("res://Police/NotoSans_25px.tres")
-	dialogue_annonce.theme = theme_annonce
-	dialogue_annonce.get_ok().text = "Confirmer"
-	dialogue_annonce.get_cancel().text = "Annuler"
-	dialogue_annonce.connect("confirmed", self, "confirmer_annonce")
-	add_child(dialogue_annonce)
-	var contenu = VBoxContainer.new()
-	contenu.rect_position = Vector2(16, 16)
-	contenu.rect_min_size = Vector2(548, 300)
-	dialogue_annonce.add_child(contenu)
-	var instructions = Label.new()
-	instructions.text = "Saisir les points des plis terminés.\nUne annonce prématurée fait perdre la partie."
-	contenu.add_child(instructions)
-	equipe_annonce = OptionButton.new()
-	for index in range(2):
-		equipe_annonce.add_item(nom_equipe(index))
-	contenu.add_child(equipe_annonce)
-	for index in range(2):
-		var champ = SpinBox.new()
-		champ.max_value = Regles.TOTAL_PLIS
-		champ.step = 1
-		champ.prefix = nom_equipe(index) + " : "
-		contenu.add_child(champ)
-		points_annonce.append(champ)
-	defense_a_un_pli = CheckBox.new()
-	defense_a_un_pli.text = "La défense a remporté un pli"
-	contenu.add_child(defense_a_un_pli)
-	message_annonce = Label.new()
-	message_annonce.autowrap = true
-	contenu.add_child(message_annonce)
-
-func ouvrir_annonce():
-	for champ in points_annonce:
-		champ.value = 0
-	defense_a_un_pli.pressed = false
-	defense_a_un_pli.visible = contrat.valeur == Regles.MATCH and contrat.multiplicateur > 1
-	message_annonce.text = ""
-	dialogue_annonce.popup_centered(Vector2(600, 440))
-
-func confirmer_annonce():
-	var points = [int(points_annonce[0].value), int(points_annonce[1].value)]
-	if points[0] + points[1] >= Regles.TOTAL_PLIS:
-		# À 157 points, la donne est terminée. Le résultat ordinaire
-		# tient alors compte du dernier pli et d'un éventuel match.
-		message_annonce.text = "Saisissez le résultat de la donne terminée."
-		call_deferred("rouvrir_annonce")
-		return
-	var declarante = contrat.equipe
-	var equipe = equipe_annonce.selected
-	var gains = placer_gains(Regles.annonce(contrat, points[declarante], points[1 - declarante], defense_a_un_pli.pressed))
-	var victoire = totaux[equipe] + gains[equipe] >= Regles.OBJECTIF
-	if not victoire:
-		gains[equipe] = 0
-	var nouveaux = [totaux[0] + gains[0], totaux[1] + gains[1]]
-	ajouter_operation({
-		"type": "résultat", "contrat": contrat, "avant": totaux,
-		"après": nouveaux, "gagnante": equipe if victoire else 1 - equipe
-	})
-
-func rouvrir_annonce():
-	dialogue_annonce.popup_centered(Vector2(600, 440))
 
 func recommencer():
 	# Une nouvelle partie conserve les noms saisis dans l'autoload et

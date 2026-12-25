@@ -53,6 +53,7 @@ __meta__ = {
 [node name="Entame" type="MenuButton" parent="FondEntame"]
 margin_right = 620.0
 margin_bottom = 65.0
+flat = false
 custom_fonts/font = ExtResource( 2 )
 text = "Entame"
 script = ExtResource( 3 )
@@ -73,9 +74,10 @@ __meta__ = {
 [node name="2emeJoueur" type="MenuButton" parent="Fond2emeJoueur"]
 margin_right = 620.0
 margin_bottom = 65.0
+flat = false
 focus_mode = 2
 custom_fonts/font = ExtResource( 2 )
-text = "2ème Joueur"
+text = "Deuxième joueur"
 script = ExtResource( 5 )
 __meta__ = {
 "_edit_use_anchors_": false

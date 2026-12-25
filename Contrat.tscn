@@ -36,6 +36,7 @@ __meta__ = {
 [node name="Montant" type="MenuButton" parent="FondMontant"]
 margin_right = 620.0
 margin_bottom = 65.0
+flat = false
 focus_mode = 2
 custom_fonts/font = ExtResource( 2 )
 text = "Montant"
@@ -57,6 +58,7 @@ __meta__ = {
 [node name="Couleur" type="MenuButton" parent="FondCouleur"]
 margin_right = 620.0
 margin_bottom = 65.0
+flat = false
 focus_mode = 2
 custom_fonts/font = ExtResource( 2 )
 text = "Couleur"
@@ -78,9 +80,10 @@ __meta__ = {
 [node name="Equipe" type="MenuButton" parent="FondEquipe"]
 margin_right = 620.0
 margin_bottom = 65.0
+flat = false
 focus_mode = 2
 custom_fonts/font = ExtResource( 2 )
-text = "Equipe"
+text = "Équipe"
 script = ExtResource( 3 )
 __meta__ = {
 "_edit_use_anchors_": false
@@ -115,9 +118,9 @@ __meta__ = {
 }
 
 [node name="3xPasse" type="CheckBox" parent="."]
-margin_left = 349.0
+margin_left = 50.0
 margin_top = 650.0
-margin_right = 603.0
+margin_right = 670.0
 margin_bottom = 723.0
 custom_icons/checked = ExtResource( 5 )
 custom_icons/unchecked = ExtResource( 6 )
