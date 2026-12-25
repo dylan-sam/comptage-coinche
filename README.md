@@ -2,9 +2,9 @@
 
 Ce projet est une application permettant de compter les points lots de parties de Jass Coinché (jeu joué dans la section de mathématiques à l'EPFL). Elle a été codée sur Godot pendant le Covid et l'IA m'a aidé à la porter sur Github Pages.
 
-**[Ouvrir la feuille de marque](https://dylan-sam.github.io/comptage-coinche/)**
+**[Ouvrir la feuille de comptage](https://dylan-sam.github.io/comptage-coinche/)**
 
-Pour jouer à quatre dans le navigateur, [ouvrir la Coinche en ligne](https://dylan-sam.github.io/coinche/).
+Pour jouer à quatre, en ligne, dans le navigateur, j'avais aussi codé une application: [ouvrir la Coinche en ligne](https://dylan-sam.github.io/coinche/).
 
 Le barème suit les [règles du tournoi](https://coinche.ch/regles_coinche.pdf) publiées sur [coinche.ch](https://coinche.ch/).
 
