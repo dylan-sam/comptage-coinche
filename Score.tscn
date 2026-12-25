@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=2]
+[gd_scene load_steps=18 format=2]
 
 [ext_resource path="res://LiensCoinche.tscn" type="PackedScene" id=30]
 [ext_resource path="res://Police/NotoSans_40px.tres" type="DynamicFont" id=1]
@@ -6,16 +6,30 @@
 [ext_resource path="res://Cells.tres" type="StyleBox" id=3]
 [ext_resource path="res://HeaderCell.tres" type="StyleBox" id=4]
 [ext_resource path="res://NouveauContrat.gd" type="Script" id=5]
-[ext_resource path="res://UndoButton/undo.png" type="Texture" id=6]
+[ext_resource path="res://UndoButton/undo-light.png" type="Texture" id=6]
 [ext_resource path="res://Score.gd" type="Script" id=7]
 [ext_resource path="res://EnteteTableau.gd" type="Script" id=8]
 [ext_resource path="res://ScrollContainer.gd" type="Script" id=10]
 [ext_resource path="res://SaisirScoreA.gd" type="Script" id=11]
 [ext_resource path="res://Police/NotoSans_60px.tres" type="DynamicFont" id=12]
 [ext_resource path="res://SaisirScoreB.gd" type="Script" id=13]
-[ext_resource path="res://UndoButton/redo.png" type="Texture" id=15]
+[ext_resource path="res://UndoButton/redo-light.png" type="Texture" id=15]
 
 [ext_resource path="res://Police/NotoSans_35px.tres" type="DynamicFont" id=16]
+
+[sub_resource type="StyleBoxFlat" id=1]
+bg_color = Color( 0.13, 0.11, 0.09, 1 )
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+
+[sub_resource type="StyleBoxFlat" id=2]
+bg_color = Color( 0.13, 0.38, 0.34, 1 )
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource( 7 )
@@ -265,29 +279,31 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Annuler" type="TextureButton" parent="."]
+[node name="Annuler" type="Button" parent="."]
 visible = false
 margin_left = 50.0
-margin_top = 1323.22
-margin_right = 575.0
-margin_bottom = 1848.22
-rect_scale = Vector2( 0.15, 0.15 )
-texture_normal = ExtResource( 6 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
+margin_top = 1320.0
+margin_right = 138.0
+margin_bottom = 1408.0
+hint_tooltip = "Annuler"
+custom_styles/normal = SubResource( 1 )
+custom_styles/hover = SubResource( 2 )
+custom_styles/pressed = SubResource( 2 )
+icon = ExtResource( 6 )
+icon_align = 1
 
-[node name="Retablir" type="TextureButton" parent="."]
+[node name="Retablir" type="Button" parent="."]
 visible = false
-margin_left = 591.25
-margin_top = 1323.22
-margin_right = 1116.25
-margin_bottom = 1848.22
-rect_scale = Vector2( 0.15, 0.15 )
-texture_normal = ExtResource( 15 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
+margin_left = 582.0
+margin_top = 1320.0
+margin_right = 670.0
+margin_bottom = 1408.0
+hint_tooltip = "Rétablir"
+custom_styles/normal = SubResource( 1 )
+custom_styles/hover = SubResource( 2 )
+custom_styles/pressed = SubResource( 2 )
+icon = ExtResource( 15 )
+icon_align = 1
 
 [node name="NouveauContrat" type="Button" parent="."]
 margin_left = 100.0

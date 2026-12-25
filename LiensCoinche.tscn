@@ -12,13 +12,13 @@ script = ExtResource( 1 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_default_cursor_shape = 2
-text = "coinche.ch ↗"
+text = "coinche.ch"
 
 [node name="Regles" type="LinkButton" parent="."]
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_default_cursor_shape = 2
-text = "Règles du jeu ↗"
+text = "Règles du jeu"
 
 [connection signal="pressed" from="Site" to="." method="_on_Site_pressed"]
 [connection signal="pressed" from="Regles" to="." method="_on_Regles_pressed"]

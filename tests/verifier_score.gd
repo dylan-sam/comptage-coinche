@@ -77,6 +77,14 @@ func executer():
 	var passes = formulaire.get_node("3xPasse")
 	verifier(passes.rect_size.x >= passes.get_minimum_size().x, true, "Libellé Quatre passes visible")
 	verifier(passes.rect_position.x + passes.rect_size.x <= 720, true, "Case de quatre passes dans l'écran")
+	var erreur_entame = formulaire_entame.get_node("Erreur")
+	var suivant = formulaire_entame.get_node("Suivant")
+	var retour = formulaire_entame.get_node("Retour")
+	var bas_erreur = erreur_entame.rect_position.y + erreur_entame.rect_size.y
+	verifier(bas_erreur < min(suivant.rect_position.y, retour.rect_position.y), true, "Erreur au-dessus des boutons")
+	for nom in ["Annuler", "Retablir"]:
+		var bouton = score.get_node(nom)
+		verifier(bouton.icon.get_size().x <= bouton.rect_size.x, true, "Flèche d’historique dans le bouton : " + nom)
 	verifier(score.has_node("LiensCoinche/Site"), true, "Lien vers coinche.ch")
 	verifier(score.has_node("LiensCoinche/Regles"), true, "Lien vers le règlement")
 	if erreurs == 0:

@@ -10,6 +10,12 @@ Saisissez les équipes et les deux premiers joueurs dans l’ordre de jeu. Aprè
 
 Annuler et rétablir permettent de corriger une saisie ou un résultat. La feuille est conservée dans la session en cours.
 
+## Aperçu
+
+![La feuille de marque avec les boutons d’annulation et de rétablissement](docs/comptage.png)
+
+![Le message de validation au-dessus des boutons Retour et Suivant](docs/entame.png)
+
 ## Développement et publication
 
 Ouvrir le projet avec Godot 3.6.2. Installer ses modèles d’exportation puis choisir le préréglage **Web** et exporter vers **build/web/index.html**. Pour tester l’export, servir le dossier depuis **localhost** ou HTTPS. Le workflow Pages vérifie le barème et l’historique, exporte le projet, puis déploie la branche **main** lorsque GitHub Actions est sélectionné dans les paramètres Pages.

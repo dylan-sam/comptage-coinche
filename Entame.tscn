@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=8 format=2]
 
 [ext_resource path="res://Entame_to_Info.gd" type="Script" id=1]
 [ext_resource path="res://Police/NotoSans_45px.tres" type="DynamicFont" id=2]
@@ -6,6 +6,8 @@
 [ext_resource path="res://Entame_to_Score.gd" type="Script" id=4]
 [ext_resource path="res://2emeJoueur.gd" type="Script" id=5]
 [ext_resource path="res://Police/NotoSans_60px.tres" type="DynamicFont" id=6]
+
+[ext_resource path="res://Police/NotoSans_35px.tres" type="DynamicFont" id=7]
 
 [node name="Node2D" type="Node2D"]
 
@@ -85,14 +87,14 @@ __meta__ = {
 
 [node name="Erreur" type="Label" parent="."]
 margin_left = 50.0
-margin_top = 925.0
+margin_top = 880.0
 margin_right = 670.0
-margin_bottom = 1010.0
+margin_bottom = 1002.0
 custom_colors/font_color = Color( 0.54, 0.19, 0.12, 1 )
-custom_fonts/font = ExtResource( 2 )
+custom_fonts/font = ExtResource( 7 )
 align = 1
+valign = 2
 autowrap = true
-
 
 [connection signal="pressed" from="Retour" to="Retour" method="_on_Retour_pressed"]
 [connection signal="pressed" from="Suivant" to="Suivant" method="_on_Suivant_pressed"]
