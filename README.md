@@ -4,7 +4,7 @@ Ce projet est une application permettant de compter les points lots de parties d
 
 **[Ouvrir la feuille de comptage](https://dylan-sam.github.io/comptage-coinche/)**
 
-Pour jouer à quatre, en ligne, dans le navigateur, j'avais aussi codé une application: [ouvrir la Coinche en ligne](https://dylan-sam.github.io/coinche/).
+Pour jouer à quatre, en ligne, dans le navigateur, j'avais aussi codé une application: [ouvrir la Coinche en ligne](https://dylan-sam.github.io/coinche/) ([Github](https://github.com/dylan-sam/coinche).
 
 Le barème suit les [règles du tournoi](https://coinche.ch/regles_coinche.pdf) publiées sur [coinche.ch](https://coinche.ch/).
 
