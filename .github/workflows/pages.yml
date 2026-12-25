@@ -1,0 +1,69 @@
+name: Comptage Coinche · GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comptage-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GODOT_VERSION: 3.6.2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned Godot headless editor and web templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION-stable"
+          engine="Godot_v$GODOT_VERSION-stable_linux_headless.64"
+          templates="$HOME/.local/share/godot/templates/$GODOT_VERSION.stable"
+          mkdir -p "$templates"
+          curl --fail --location --retry 3 "$base/$engine.zip" --output "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          mv "$RUNNER_TEMP/$engine" "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot"
+          curl --fail --location --retry 3 \
+            "$base/Godot_v$GODOT_VERSION-stable_export_templates.tpz" --output "$RUNNER_TEMP/templates.tpz"
+          unzip -jq "$RUNNER_TEMP/templates.tpz" 'templates/webassembly_*.zip' -d "$templates"
+      - name: Import the project and test scoring
+        run: |
+          "$RUNNER_TEMP/godot" --path . --editor --quit
+          "$RUNNER_TEMP/godot" --path . --script res://tests/verifier_score.gd
+      - name: Export the non-threaded web build
+        run: |
+          mkdir -p build/web
+          "$RUNNER_TEMP/godot" --path . --export Web build/web/index.html
+          test -s build/web/index.html
+          test -s build/web/index.wasm
+          test -s build/web/index.pck
+          cp licenses/*.txt build/web/
+          cp Police/NotoSans-LICENSE.txt build/web/noto-sans-license.txt
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: build/web
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

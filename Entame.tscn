@@ -1,0 +1,120 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://Entame_to_Info.gd" type="Script" id=1]
+[ext_resource path="res://Police/NotoSans_45px.tres" type="DynamicFont" id=2]
+[ext_resource path="res://Entame.gd" type="Script" id=3]
+[ext_resource path="res://Entame_to_Score.gd" type="Script" id=4]
+[ext_resource path="res://2emeJoueur.gd" type="Script" id=5]
+[ext_resource path="res://Police/NotoSans_60px.tres" type="DynamicFont" id=6]
+
+[sub_resource type="Theme" id=1]
+default_font = ExtResource( 2 )
+PopupMenu/colors/font_color = Color( 0.88, 0.88, 0.88, 1 )
+PopupMenu/colors/font_color_accel = Color( 0.7, 0.7, 0.7, 0.8 )
+PopupMenu/colors/font_color_disabled = Color( 0.4, 0.4, 0.4, 0.8 )
+PopupMenu/colors/font_color_hover = Color( 0.88, 0.88, 0.88, 1 )
+PopupMenu/colors/font_color_separator = Color( 0.88, 0.88, 0.88, 1 )
+PopupMenu/constants/hseparation = 4
+PopupMenu/constants/vseparation = 4
+PopupMenu/fonts/font = ExtResource( 2 )
+PopupMenu/icons/checked = null
+PopupMenu/icons/radio_checked = null
+PopupMenu/icons/radio_unchecked = null
+PopupMenu/icons/submenu = null
+PopupMenu/icons/unchecked = null
+PopupMenu/styles/hover = null
+PopupMenu/styles/labeled_separator_left = null
+PopupMenu/styles/labeled_separator_right = null
+PopupMenu/styles/panel = null
+PopupMenu/styles/panel_disabled = null
+PopupMenu/styles/separator = null
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Fond" type="Panel" parent="."]
+margin_right = 720.0
+margin_bottom = 1450.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Retour" type="Button" parent="."]
+margin_left = 50.0
+margin_top = 1030.0
+margin_right = 314.0
+margin_bottom = 1091.0
+custom_fonts/font = ExtResource( 6 )
+text = "Retour"
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Suivant" type="Button" parent="."]
+margin_left = 400.0
+margin_top = 1030.0
+margin_right = 664.0
+margin_bottom = 1091.0
+custom_fonts/font = ExtResource( 6 )
+text = "Suivant"
+script = ExtResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="FondEntame" type="ColorRect" parent="."]
+margin_left = 50.0
+margin_top = 50.0
+margin_right = 670.0
+margin_bottom = 115.0
+color = Color( 0.243137, 0.243137, 0.243137, 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Entame" type="MenuButton" parent="FondEntame"]
+margin_right = 620.0
+margin_bottom = 65.0
+theme = SubResource( 1 )
+custom_fonts/font = ExtResource( 2 )
+text = "Entame"
+script = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Fond2emeJoueur" type="ColorRect" parent="."]
+margin_left = 50.0
+margin_top = 415.0
+margin_right = 670.0
+margin_bottom = 480.0
+color = Color( 0.243137, 0.243137, 0.243137, 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="2emeJoueur" type="MenuButton" parent="Fond2emeJoueur"]
+margin_right = 620.0
+margin_bottom = 65.0
+focus_mode = 2
+theme = SubResource( 1 )
+custom_fonts/font = ExtResource( 2 )
+text = "2ème Joueur"
+script = ExtResource( 5 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Erreur" type="Label" parent="."]
+margin_left = 50.0
+margin_top = 925.0
+margin_right = 670.0
+margin_bottom = 1010.0
+custom_colors/font_color = Color( 1, 0.72, 0.58, 1 )
+custom_fonts/font = ExtResource( 2 )
+align = 1
+autowrap = true
+
+
+[connection signal="pressed" from="Retour" to="Retour" method="_on_Retour_pressed"]
+[connection signal="pressed" from="Suivant" to="Suivant" method="_on_Suivant_pressed"]

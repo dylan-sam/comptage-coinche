@@ -1,0 +1,370 @@
+[gd_scene load_steps=14 format=2]
+
+[ext_resource path="res://Police/NotoSans_40px.tres" type="DynamicFont" id=1]
+[ext_resource path="res://Police/NotoSans_45px.tres" type="DynamicFont" id=2]
+[ext_resource path="res://Cells.tres" type="StyleBox" id=3]
+[ext_resource path="res://HeaderCell.tres" type="StyleBox" id=4]
+[ext_resource path="res://NouveauContrat.gd" type="Script" id=5]
+[ext_resource path="res://UndoButton/undo.png" type="Texture" id=6]
+[ext_resource path="res://Score.gd" type="Script" id=7]
+[ext_resource path="res://EnteteTableau.gd" type="Script" id=8]
+[ext_resource path="res://ScrollContainer.gd" type="Script" id=10]
+[ext_resource path="res://SaisirScoreA.gd" type="Script" id=11]
+[ext_resource path="res://Police/NotoSans_60px.tres" type="DynamicFont" id=12]
+[ext_resource path="res://SaisirScoreB.gd" type="Script" id=13]
+[ext_resource path="res://UndoButton/redo.png" type="Texture" id=15]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource( 7 )
+
+[node name="Fond" type="Panel" parent="."]
+margin_top = -0.629959
+margin_right = 720.0
+margin_bottom = 1449.37
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Tableau" type="VBoxContainer" parent="."]
+margin_left = 25.0
+margin_top = 49.0
+margin_right = 703.0
+margin_bottom = 1059.0
+custom_constants/separation = -1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Entete" type="HBoxContainer" parent="Tableau"]
+margin_right = 650.0
+margin_bottom = 59.0
+rect_min_size = Vector2( 650, 0 )
+size_flags_horizontal = 0
+custom_constants/separation = -1
+script = ExtResource( 8 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="PanelEntame" type="PanelContainer" parent="Tableau/Entete"]
+margin_right = 92.0
+margin_bottom = 59.0
+size_flags_horizontal = 3
+custom_styles/panel = ExtResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Entame" type="Label" parent="Tableau/Entete/PanelEntame"]
+margin_left = 2.0
+margin_top = 2.0
+margin_right = 90.0
+margin_bottom = 57.0
+size_flags_vertical = 1
+custom_fonts/font = ExtResource( 2 )
+text = "Ent."
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="PanelContrat" type="PanelContainer" parent="Tableau/Entete"]
+margin_left = 91.0
+margin_right = 276.0
+margin_bottom = 59.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+custom_styles/panel = ExtResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Contrat" type="Label" parent="Tableau/Entete/PanelContrat"]
+margin_left = 2.0
+margin_top = 2.0
+margin_right = 183.0
+margin_bottom = 57.0
+custom_fonts/font = ExtResource( 2 )
+text = "Contrat"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="PanelEquipeA" type="PanelContainer" parent="Tableau/Entete"]
+margin_left = 275.0
+margin_right = 462.0
+margin_bottom = 59.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+custom_styles/panel = ExtResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="EquipeA" type="Label" parent="Tableau/Entete/PanelEquipeA"]
+margin_left = 2.0
+margin_top = 2.0
+margin_right = 185.0
+margin_bottom = 57.0
+custom_fonts/font = ExtResource( 2 )
+text = "Equipe A"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="PanelEquipeB" type="PanelContainer" parent="Tableau/Entete"]
+margin_left = 461.0
+margin_right = 649.0
+margin_bottom = 59.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+custom_styles/panel = ExtResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="EquipeB" type="Label" parent="Tableau/Entete/PanelEquipeB"]
+margin_left = 2.0
+margin_top = 2.0
+margin_right = 186.0
+margin_bottom = 57.0
+custom_fonts/font = ExtResource( 2 )
+text = "Equipe B"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Tableau"]
+margin_top = 58.0
+margin_right = 678.0
+margin_bottom = 958.0
+rect_min_size = Vector2( 0, 900 )
+scroll_horizontal_enabled = false
+script = ExtResource( 10 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Scores" type="VBoxContainer" parent="Tableau/ScrollContainer"]
+margin_right = 650.0
+margin_bottom = 900.0
+rect_min_size = Vector2( 650, 900 )
+custom_constants/separation = 0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="LigneExemple" type="HBoxContainer" parent="Tableau/ScrollContainer/Scores"]
+visible = false
+margin_right = 670.0
+margin_bottom = 59.0
+custom_constants/separation = -1
+alignment = 2
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="PanelEntame" type="PanelContainer" parent="Tableau/ScrollContainer/Scores/LigneExemple"]
+margin_right = 96.0
+margin_bottom = 59.0
+size_flags_horizontal = 3
+custom_styles/panel = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Entame" type="Label" parent="Tableau/ScrollContainer/Scores/LigneExemple/PanelEntame"]
+margin_left = 2.0
+margin_top = 2.0
+margin_right = 94.0
+margin_bottom = 57.0
+size_flags_vertical = 1
+custom_fonts/font = ExtResource( 1 )
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="PanelContrat" type="PanelContainer" parent="Tableau/ScrollContainer/Scores/LigneExemple"]
+margin_left = 95.0
+margin_right = 287.0
+margin_bottom = 59.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+custom_styles/panel = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Contrat" type="Label" parent="Tableau/ScrollContainer/Scores/LigneExemple/PanelContrat"]
+margin_left = 2.0
+margin_top = 2.0
+margin_right = 190.0
+margin_bottom = 57.0
+custom_fonts/font = ExtResource( 1 )
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="PanelEquipeA" type="PanelContainer" parent="Tableau/ScrollContainer/Scores/LigneExemple"]
+margin_left = 286.0
+margin_right = 478.0
+margin_bottom = 59.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+custom_styles/panel = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="EquipeA" type="Label" parent="Tableau/ScrollContainer/Scores/LigneExemple/PanelEquipeA"]
+margin_left = 2.0
+margin_top = 2.0
+margin_right = 190.0
+margin_bottom = 57.0
+custom_fonts/font = ExtResource( 1 )
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="PanelEquipeB" type="PanelContainer" parent="Tableau/ScrollContainer/Scores/LigneExemple"]
+margin_left = 477.0
+margin_right = 670.0
+margin_bottom = 59.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+custom_styles/panel = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="EquipeB" type="Label" parent="Tableau/ScrollContainer/Scores/LigneExemple/PanelEquipeB"]
+margin_left = 2.0
+margin_top = 2.0
+margin_right = 191.0
+margin_bottom = 57.0
+custom_fonts/font = ExtResource( 1 )
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Annuler" type="TextureButton" parent="."]
+visible = false
+margin_left = 50.0
+margin_top = 1323.22
+margin_right = 575.0
+margin_bottom = 1848.22
+rect_scale = Vector2( 0.15, 0.15 )
+texture_normal = ExtResource( 6 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Retablir" type="TextureButton" parent="."]
+visible = false
+margin_left = 591.25
+margin_top = 1323.22
+margin_right = 1116.25
+margin_bottom = 1848.22
+rect_scale = Vector2( 0.15, 0.15 )
+texture_normal = ExtResource( 15 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="NouveauContrat" type="Button" parent="."]
+margin_left = 100.0
+margin_top = 1200.0
+margin_right = 620.0
+margin_bottom = 1279.0
+custom_fonts/font = ExtResource( 12 )
+text = "Nouveau Contrat"
+script = ExtResource( 5 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Match" type="Button" parent="."]
+visible = false
+margin_left = 50.0
+margin_top = 1200.0
+margin_right = 328.0
+margin_bottom = 1279.0
+custom_fonts/font = ExtResource( 12 )
+text = "Match"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Generale" type="Button" parent="."]
+visible = false
+margin_left = 382.0
+margin_top = 1200.0
+margin_right = 660.0
+margin_bottom = 1279.0
+custom_fonts/font = ExtResource( 12 )
+text = "Générale"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Echec" type="Button" parent="."]
+visible = false
+margin_left = 50.0
+margin_top = 1050.0
+margin_right = 328.0
+margin_bottom = 1129.0
+custom_fonts/font = ExtResource( 12 )
+text = "Echec"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="SaisirScoreA" type="Button" parent="."]
+visible = false
+margin_left = 382.0
+margin_top = 1050.0
+margin_right = 461.0
+margin_bottom = 1129.0
+custom_fonts/font = ExtResource( 12 )
+text = "+"
+script = ExtResource( 11 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="SaisirScoreB" type="Button" parent="."]
+visible = false
+margin_left = 581.0
+margin_top = 1050.0
+margin_right = 660.0
+margin_bottom = 1129.0
+custom_fonts/font = ExtResource( 12 )
+text = "+"
+script = ExtResource( 13 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[connection signal="pressed" from="NouveauContrat" to="NouveauContrat" method="_on_NouveauContrat_pressed"]
+[connection signal="pressed" from="Match" to="." method="_on_Match_pressed"]
+[connection signal="pressed" from="Generale" to="." method="_on_Generale_pressed"]
+[connection signal="pressed" from="Echec" to="." method="_on_Echec_pressed"]
+[connection signal="pressed" from="SaisirScoreA" to="SaisirScoreA" method="_on_SaisirScoreA_pressed"]
+[connection signal="pressed" from="SaisirScoreB" to="SaisirScoreB" method="_on_SaisirScoreB_pressed"]
+[connection signal="pressed" from="Annuler" to="." method="_on_Annuler_clicked"]
+[connection signal="pressed" from="Retablir" to="." method="_on_Retablir_clicked"]

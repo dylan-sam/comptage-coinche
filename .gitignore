@@ -1,0 +1,12 @@
+.import/
+.godot/
+.local-tools/
+build/
+export_presets.android.local.cfg
+export_credentials.cfg
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks
+Police/MuseoSans_500*
